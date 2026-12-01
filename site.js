@@ -13,11 +13,11 @@ const PROMO_CODE = "RYZE";
 // Paste your links between the quotes. Leave blank until you have them
 // (buttons show "Link coming soon"; social icons stay hidden).
 const LINKS = {
-  trial:     "https://whop.com/ryzetrades/products/free-community-access-5e/",   // Whop link for the free 7-day trial
-  monthly:   "https://whop.com/ryzetrades/products/ryzetrading-options-room/",   // Whop checkout link for the $97 monthly plan
-  lifetime:  "",   // Whop checkout link for the $499 lifetime plan
+  trial:     "https://whop.com/checkout/plan_3aJvO1np7ypgk",   // Whop link for the free community (Discord)
+  monthly:   "https://whop.com/checkout/plan_YAKIc2CLGox6R",   // Whop checkout link for the $97 monthly plan
+  lifetime:  "https://whop.com/checkout/plan_Z770XYe2ew6IP",   // Whop checkout link for the $499 lifetime plan
   apply:     "",   // Your Typeform link for 1-on-1 applications
-  broker:    "",   // Broker / platform affiliate link (Prop Firms page)
+  broker:    "https://www.tradingview.com/pricing/?source=main_menu&feature=pricing&aff_id=1176622",   // TradingView affiliate link (Prop Firms page)
   youtube:   "",
   x:         "",
   instagram: "",
@@ -31,14 +31,11 @@ const FEATURED_VIDEO = "https://youtu.be/JcVLffIBDls";
 
 // Prop firms. "link" is your affiliate link for that firm.
 const FIRMS = [
-  { name: "Apex Trader Funding", short: "AX", color: "#1f6feb", market: "Futures", off: 80, note: "On all evaluation sizes", badge: "Hot", link: "" },
-  { name: "Lucid Trading", short: "LT", color: "#7c3aed", market: "Futures", off: 30, note: "Instant funding options", badge: "", link: "" },
-  { name: "Topstep", short: "TS", color: "#0ea5e9", market: "Futures", off: 25, note: "First month of Combine", badge: "", link: "" },
-  { name: "Tradeify", short: "TF", color: "#10b981", market: "Futures", off: 30, note: "Growth & Select plans", badge: "New", link: "" },
-  { name: "FTMO", short: "FT", color: "#2563eb", market: "Forex", off: 10, note: "2-step challenge", badge: "", link: "" },
-  { name: "Blue Guardian", short: "BG", color: "#3b82f6", market: "Forex", off: 35, note: "All challenge types", badge: "", link: "" },
-  { name: "BrightFunded", short: "BF", color: "#f59e0b", market: "Forex", off: 20, note: "Crypto & forex", badge: "", link: "" },
-  { name: "Funded Elite", short: "FE", color: "#ef4444", market: "Futures", off: 35, note: "Limited-time deal", badge: "Hot", link: "" },
+  { name: "Apex Trader Funding", logo: "logos/apex.png", color: "#1f6feb", market: "Futures", off: 80, note: "On all evaluation sizes", badge: "Hot", link: "" },
+  { name: "Lucid Trading", logo: "logos/lucid.png", color: "#7c3aed", market: "Futures", off: 30, note: "Instant funding options", badge: "", link: "" },
+  { name: "Topstep", logo: "logos/topstep.png", color: "#0ea5e9", market: "Futures", off: 25, note: "First month of Combine", badge: "", link: "" },
+  { name: "Tradeify", logo: "logos/tradeify.png", color: "#10b981", market: "Futures", off: 30, note: "Growth & Select plans", badge: "New", link: "" },
+  { name: "Alpha Futures", logo: "logos/alpha.png", color: "#0b3d2a", market: "Futures", off: 10, note: "On all evaluation sizes", badge: "", link: "" },
 ];
 
 // Lessons. For each one:
@@ -103,7 +100,7 @@ const LESSONS = [
 const FAQS = [
   ["Is this for beginners?", "Yes. Start with the free lessons, which cover everything you need before joining. The mentorship builds on them with advanced material and live feedback."],
   ["What markets do you cover?", "The main focus is index futures (NQ, ES), with concepts that apply to forex, gold and crypto."],
-  ["How does the free trial work?", "You get 7 days of member access so you can see if the mentorship is the right fit. Start it from the plans above. Checkout is handled by Whop."],
+  ["What is the free community?", "It is our free Discord where you can chat with other traders and get basic updates. The full course, live sessions and trade reviews are part of the paid plans, and you can upgrade anytime."],
   ["Monthly or Lifetime?", "Monthly is $97 a month and you can cancel any time. Lifetime is a single $499 payment with no renewals."],
   ["How does 1-on-1 work?", "Fill out the short application. I'll review it and get back to you if it's a good fit."],
   ["When does the indicator launch?", "It's coming soon. Follow on YouTube and Discord to hear about the launch first."],
@@ -143,7 +140,7 @@ function firmCard(f) {
   const color = /^#[0-9a-f]{3,8}$/i.test(f.color) ? f.color : "#3a4157";
   return `<div class="firm">
     ${f.badge ? `<span class="badge ${String(f.badge).toLowerCase() === "hot" ? "hot" : ""}">${esc(f.badge)}</span>` : ""}
-    <div class="firm-top"><div class="mono-logo" style="background:${color}">${esc(f.short || (f.name || "?").slice(0, 2).toUpperCase())}</div><div><h4>${esc(f.name)}</h4><div class="type">${esc(f.market)}</div></div></div>
+    <div class="firm-top">${f.logo ? `<img class="firm-logo" src="${esc(f.logo)}" alt="${esc(f.name)} logo">` : `<div class="mono-logo" style="background:${color}">${esc(f.short || (f.name || "?").slice(0, 2).toUpperCase())}</div>`}<div><h4>${esc(f.name)}</h4><div class="type">${esc(f.market)}</div></div></div>
     <div class="off grad-text">${esc(f.off)}%<small style="-webkit-text-fill-color:var(--muted)">off</small></div>
     <div class="note">${esc(f.note)}</div>
     <div class="row"><a class="btn btn-primary btn-sm claim" href="${esc(link)}" ${link !== "#" ? 'target="_blank" rel="noopener"' : ""}>Claim deal</a><button class="btn btn-ghost btn-sm copy">Copy code</button></div>
